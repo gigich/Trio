@@ -1,7 +1,11 @@
 name: 3. Create Certificates
 run-name: Create Certificates (${{ github.ref_name }})
 
-on: [workflow_call, workflow_dispatch]
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 27 12 *'
 
 env:
   TEAMID: ${{ secrets.TEAMID }}
